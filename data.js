@@ -1,6 +1,7 @@
 const config = {
     TBA_API_KEY: "Lkhnl56wDJBdPirtd4tjhQLibg8ZKkaMjuNUY9eaKqOnJhJQgtIklsIBPUCPbApP",
     STATBOTICS_API_URL: "https://api.statbotics.io/v3",
+    PEEKOROBO_API_KEY: "PASTE_PEEKOROBO_KEY_HERE",
     PEEKOROBO_API_URL: "https://peekorobo-db-bec52087b7e6.herokuapp.com",
     PEEKOROBO_SITE_URL: "https://www.peekorobo.com",
     TBA_API_URL: "https://www.thebluealliance.com/api/v3"
@@ -383,6 +384,10 @@ const RANKING_FETCH_TIMEOUT_MS = 26000;
 
 async function fetchJson(url, options = {}) {
     const timeoutMs = options.timeoutMs || FETCH_TIMEOUT_MS;
+    const headers = { ...options.headers };
+    if (url.startsWith(`${config.PEEKOROBO_API_URL}/`)) {
+        headers["X-API-Key"] = config.PEEKOROBO_API_KEY;
+    }
     const result = await new Promise((resolve, reject) => {
         const timeoutId = setTimeout(
             () => reject(new Error("Request timed out")),
@@ -391,7 +396,7 @@ async function fetchJson(url, options = {}) {
         chrome.runtime.sendMessage({
             type: "fetchJson",
             url,
-            headers: options.headers || {},
+            headers,
             timeoutMs
         }, (response) => {
             clearTimeout(timeoutId);
