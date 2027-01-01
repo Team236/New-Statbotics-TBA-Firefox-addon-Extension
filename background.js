@@ -269,6 +269,12 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     fetchJson(message.url, message.headers || {}, timeoutMs).then((data) => {
         sendResponse({ ok: true, data });
     }).catch((error) => {
+        // Log the real cause. Headers are left out so the API key is never printed.
+        const origin = `${new URL(message.url).origin}/*`;
+        chrome.permissions.contains({ origins: [origin] }, (granted) => {
+            console.warn("[Arcbotics] request failed:", message.url, error && error.message,
+                "| site access granted:", granted);
+        });
         sendResponse({
             ok: false,
             error: error && error.message ? error.message : "Request failed"
@@ -276,4 +282,12 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     });
 
     return true;
+});
+
+// Firefox only allows the permission prompt after a click, so open the page with the button.
+chrome.runtime.onInstalled.addListener(() => {
+    const { host_permissions: origins } = chrome.runtime.getManifest();
+    chrome.permissions.contains({ origins }, (granted) => {
+        if (!granted) chrome.tabs.create({ url: chrome.runtime.getURL("home.html") });
+    });
 });

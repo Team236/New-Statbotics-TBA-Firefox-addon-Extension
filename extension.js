@@ -116,3 +116,18 @@ function renderFavorites() {
         ? ""
         : "No favorites yet. Select the star on a TBA team page to add one.";
 }
+
+// Firefox can leave host permissions ungranted, which makes API requests fail with CORS errors.
+const grantButton = document.querySelector("#grant-access");
+const requiredAccess = { origins: chrome.runtime.getManifest().host_permissions };
+
+chrome.permissions.contains(requiredAccess, (granted) => {
+    grantButton.hidden = granted;
+});
+
+grantButton.addEventListener("click", () => {
+    // Must be called directly from the click, or Firefox rejects it.
+    chrome.permissions.request(requiredAccess, (granted) => {
+        grantButton.hidden = Boolean(granted);
+    });
+});

@@ -1,7 +1,7 @@
 const config = {
     TBA_API_KEY: "Lkhnl56wDJBdPirtd4tjhQLibg8ZKkaMjuNUY9eaKqOnJhJQgtIklsIBPUCPbApP",
     STATBOTICS_API_URL: "https://api.statbotics.io/v3",
-    PEEKOROBO_API_KEY: "mBnRyH3NjPrbD8jqyVsMbW0DYvfeHn00p7VGSopQclQ",
+    PEEKOROBO_API_KEY: "PASTE_PEEKOROBO_KEY_HERE",
     PEEKOROBO_API_URL: "https://peekorobo-db-bec52087b7e6.herokuapp.com",
     PEEKOROBO_SITE_URL: "https://www.peekorobo.com",
     TBA_API_URL: "https://www.thebluealliance.com/api/v3"
